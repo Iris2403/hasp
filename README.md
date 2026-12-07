@@ -26,3 +26,7 @@ React 18, Vite, Tailwind CSS v4 and Lucide icons. Fonts are Manrope (display) an
 - Membership categories, events, articles, partners and contact details are placeholders and are labelled as such in the UI.
 - The forms (membership interest, newsletter) are front-end only. Nothing is submitted.
 - Photography is from Unsplash (Unsplash License), stored in `public/images/`.
+
+## GitHub Pages
+
+`npm run build:pages` writes the static site to `docs/`. Pages serves it from this branch's `/docs` folder at https://iris2403.github.io/hasp/.
