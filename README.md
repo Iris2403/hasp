@@ -1,6 +1,6 @@
-# GASP: website prototype
+# HASP: website prototype
 
-High-fidelity homepage concept for the **Greek Association of Sustainability Professionals** (temporary name). It's a visual prototype to settle the creative direction before the site is built in WordPress.
+High-fidelity homepage concept for the **Hellenic Association of Sustainability Professionals**. It's a visual prototype to settle the creative direction before the site is built in WordPress.
 
 ## Run
 

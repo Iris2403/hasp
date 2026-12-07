@@ -155,7 +155,7 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Mail size={18} className="mt-0.5 shrink-0 text-olive" />
-                <span>info@gasp.example</span>
+                <span>info@hasp.example</span>
               </li>
               <li className="flex gap-3">
                 <Phone size={18} className="mt-0.5 shrink-0 text-olive" />
@@ -166,7 +166,7 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-6 border-t border-white/15 pt-8 text-[13.5px] text-white/55 lg:flex-row lg:items-center lg:justify-between">
-          <p>© 2026 Greek Association of Sustainability Professionals. Website prototype with placeholder content.</p>
+          <p>© 2026 Hellenic Association of Sustainability Professionals. Website prototype with placeholder content.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#contact" className="hover:text-white">Privacy policy</a>
             <a href="#contact" className="hover:text-white">Cookie policy</a>

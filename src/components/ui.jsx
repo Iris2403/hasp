@@ -22,7 +22,7 @@ export function LogoMark({ className = 'h-10 w-10', tone = 'dark' }) {
 export function Logo({ tone = 'dark', name, compact = false }) {
   const light = tone === 'light'
   return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="GASP home">
+    <a href="#top" className="group flex items-center gap-3" aria-label="HASP home">
       <LogoMark tone={tone} className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
         <span
@@ -30,7 +30,7 @@ export function Logo({ tone = 'dark', name, compact = false }) {
             light ? 'text-white' : 'text-deep'
           }`}
         >
-          GASP
+          HASP
         </span>
         {!compact && (
           <span

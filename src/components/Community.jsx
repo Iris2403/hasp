@@ -46,7 +46,7 @@ export default function Community() {
     <section id="community" className="bg-white py-24 lg:py-36">
       <div className="container-x">
         <SectionHead label={t('communityLabel')} title={t('communityTitle')}>
-          GASP brings together the full spectrum of people working on sustainability, from specialists
+          HASP brings together the full spectrum of people working on sustainability, from specialists
           and senior leaders to researchers and the organisations that employ them.
         </SectionHead>
 

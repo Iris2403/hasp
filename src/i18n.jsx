@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 // Long-form card content stays in English in this prototype.
 const dict = {
   en: {
-    orgName: 'Greek Association of Sustainability Professionals',
+    orgName: 'Hellenic Association of Sustainability Professionals',
     about: 'About Us',
     community: 'Our Community',
     membership: 'Membership',
@@ -90,7 +90,7 @@ const LangContext = createContext(null)
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
-      return localStorage.getItem('gasp-lang') || 'en'
+      return localStorage.getItem('hasp-lang') || 'en'
     } catch {
       return 'en'
     }
@@ -99,7 +99,7 @@ export function LangProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang
     try {
-      localStorage.setItem('gasp-lang', lang)
+      localStorage.setItem('hasp-lang', lang)
     } catch {
       /* storage unavailable: keep in memory only */
     }
