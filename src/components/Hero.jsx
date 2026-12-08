@@ -9,8 +9,8 @@ export default function Hero({ onJoin }) {
     <section className="relative isolate flex min-h-[680px] flex-col overflow-hidden bg-brand-deep text-white lg:min-h-[min(100svh,940px)]">
       <img
         src={img('hero')}
-        alt="Rolling green hills in soft light with a flock grazing in the distance"
-        className="hero-settle absolute inset-0 -z-10 h-full w-full object-cover object-[55%_60%]"
+        alt="The Acropolis of Athens at golden hour above green pine-covered slopes"
+        className="hero-settle absolute inset-y-0 left-0 -z-10 h-full w-full max-w-none object-cover object-[65%_60%] lg:w-[128%] lg:object-[50%_55%]"
         fetchpriority="high"
       />
       {/* Scrims in the brand colour keep the type legible while the landscape breathes. */}

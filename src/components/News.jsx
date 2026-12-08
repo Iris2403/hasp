@@ -34,7 +34,7 @@ export function News({ teaser = false }) {
         <div className={`grid gap-12 lg:grid-cols-12 lg:gap-12 ${teaser ? 'mt-14 lg:mt-20' : ''}`}>
           <a href="#news" className="img-zoom group lg:col-span-7">
             <div className="overflow-hidden">
-              <img src={img(f.image)} alt="The Parthenon in Athens at golden hour" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+              <img src={img(f.image)} alt="A Greek island harbour with colourful houses by the sea" loading="lazy" className="aspect-[16/10] w-full object-cover" />
             </div>
             <div className="mt-8">
               <Meta tag={f.tag} date={f.date} />
