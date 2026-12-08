@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #164c3a;
-  --color-deep: #10382d;
-  --color-sage: #dce7de;
+  /* Brand: TEMPORARY placeholders until the HASP logo colours are confirmed.
+     Swap these three values for the logo's colours and the whole site follows. */
+  --color-brand: #1d4f73;
+  --color-brand-deep: #13324a;
+  --color-accent: #8fbbdc;
+
+  /* Supporting pastels, after the Aegean Experts banner palette. */
+  --color-sage: #d3dacb;
+  --color-sage-ink: #7f9170;
+  --color-sand: #f5f3e1;
+  --color-blush: #f4e3e1;
   --color-paper: #f7f7f2;
   --color-ink: #242a27;
-  --color-olive: #a4b58b;
-  --color-mist: #e6e8e2;
+    --color-mist: #e6e8e2;
   --color-stone: #5c645f;
 
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -39,10 +46,10 @@
     min-width: 0;
   }
   ::selection {
-    @apply bg-olive text-deep;
+    @apply bg-accent text-brand-deep;
   }
   :focus-visible {
-    outline: 2px solid var(--color-olive);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 }

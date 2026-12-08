@@ -21,7 +21,7 @@ function DateBlock({ day, month, large }) {
       <span className={`font-display leading-none font-bold tracking-tight ${large ? 'text-[38px]' : 'text-[28px]'}`}>
         {day}
       </span>
-      <span className="mt-1 text-[13px] font-semibold text-forest">{month}</span>
+      <span className="mt-1 text-[13px] font-semibold text-brand">{month}</span>
     </div>
   )
 }
@@ -30,7 +30,7 @@ function Meta({ e }) {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-stone">
       <span className="inline-flex items-center gap-1.5">
-        <MapPin size={15} className="text-forest" />
+        <MapPin size={15} className="text-brand" />
         {e.place}
       </span>
       <span>{e.format}</span>
@@ -49,13 +49,13 @@ function FeaturedEvent({ e }) {
       </div>
       <div className="flex flex-col justify-between p-8 lg:col-span-5 lg:p-12">
         <div>
-          <span className="inline-block bg-sage px-3 py-1.5 text-[13px] font-semibold text-deep">{e.type}</span>
+          <span className="inline-block bg-sage px-3 py-1.5 text-[13px] font-semibold text-brand-deep">{e.type}</span>
           <h3 className="mt-6 text-[30px] leading-[1.1] font-semibold lg:text-[38px]">{e.title}</h3>
           <p className="mt-4 text-[17px] leading-relaxed text-stone">{e.text}</p>
         </div>
         <div className="mt-10 flex items-end justify-between gap-4 border-t border-ink/10 pt-6">
           <Meta e={e} />
-          <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-forest">
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand">
             Details
             <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
@@ -75,8 +75,8 @@ function EventCard({ e }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-[13px] font-semibold text-forest">{e.type}</span>
-        <h3 className="mt-2 text-[20px] leading-[1.2] font-semibold tracking-tight transition-colors group-hover:text-forest">
+        <span className="text-[13px] font-semibold text-brand">{e.type}</span>
+        <h3 className="mt-2 text-[20px] leading-[1.2] font-semibold tracking-tight transition-colors group-hover:text-brand">
           {e.title}
         </h3>
         <div className="mt-auto pt-6">
@@ -87,22 +87,42 @@ function EventCard({ e }) {
   )
 }
 
-export default function Events() {
+export function EventsTeaser() {
   const { t } = useLang()
+  return (
+    <section className="bg-paper py-24 lg:py-32">
+      <div className="container-x">
+        <SectionHead
+          label={t('activitiesLabel')}
+          title={t('activitiesTitle')}
+          aside={
+            <div className="lg:text-right">
+              <TextLink href="#activities">Full events calendar</TextLink>
+            </div>
+          }
+        />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {events.slice(0, 3).map((e) => (
+            <EventCard key={e.title} e={e} />
+          ))}
+        </div>
+        <div className="mt-6">
+          <PrototypeNote>Illustrative programme, not scheduled events.</PrototypeNote>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Events() {
   const [filter, setFilter] = useState('All')
   const list = filter === 'All' ? events : events.filter((e) => e.type === filter)
   const [featured, ...rest] = list
 
   return (
-    <section id="activities" className="bg-paper py-24 lg:py-36">
+    <section className="bg-paper pt-12 pb-24 lg:pt-16 lg:pb-32">
       <div className="container-x">
-        <SectionHead label={t('activitiesLabel')} title={t('activitiesTitle')}>
-          Conferences, workshops, webinars, networking evenings and forums that bring members together
-          throughout the year.
-        </SectionHead>
-
-        <div className="mt-14 flex flex-col gap-4 border-b border-ink/10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="no-scrollbar -mx-5 flex overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Filter events">
+        <div className="flex flex-col gap-4 border-b border-ink/10 sm:flex-row sm:items-center sm:justify-between">          <div className="no-scrollbar -mx-5 flex overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Filter events">
             {eventTypes.map((type, i) => (
               <button
                 key={type}
@@ -116,7 +136,7 @@ export default function Events() {
               >
                 {tabLabels[type]}
                 <span
-                  className={`absolute right-4 -bottom-px h-0.5 bg-forest transition-transform duration-300 ${i === 0 ? 'left-0' : 'left-4'} ${
+                  className={`absolute right-4 -bottom-px h-0.5 bg-brand transition-transform duration-300 ${i === 0 ? 'left-0' : 'left-4'} ${
                     filter === type ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -139,11 +159,8 @@ export default function Events() {
           )}
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <span className="sm:hidden">
-            <PrototypeNote>Illustrative programme, not scheduled events.</PrototypeNote>
-          </span>
-          <TextLink href="#activities">Full events calendar</TextLink>
+        <div className="mt-8 sm:hidden">
+          <PrototypeNote>Illustrative programme, not scheduled events.</PrototypeNote>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { footerColumns, img } from '../data/content'
 import { useLang } from '../i18n'
 import { LangSwitch } from './Header'
 import { Logo } from './ui'
+import { EaspLogo } from './Brand'
 
 export function Newsletter() {
   const { t } = useLang()
@@ -18,15 +19,15 @@ export function Newsletter() {
   }
 
   return (
-    <section id="newsletter" className="bg-white pb-24 lg:pb-32">
+    <section className="bg-white py-24 lg:py-32">
       <div className="container-x">
-        <div className="relative isolate overflow-hidden bg-deep px-6 py-16 text-white sm:px-12 lg:px-20 lg:py-24">
+        <div className="relative isolate overflow-hidden bg-brand-deep px-6 py-16 text-white sm:px-12 lg:px-20 lg:py-24">
           <img src={img('newsletter')} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(16,56,45,0.96)_0%,rgba(16,56,45,0.85)_50%,rgba(16,56,45,0.35)_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-deep/95 via-brand-deep/85 to-brand-deep/40" />
 
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <p className="mb-5 text-[14px] font-semibold text-olive">Newsletter</p>
+              <p className="mb-5 text-[14px] font-semibold text-accent">Newsletter</p>
               <h2 className="text-[34px] leading-[1.06] font-semibold sm:text-[46px] lg:text-[54px]">
                 {t('newsletterTitle')}
               </h2>
@@ -39,7 +40,7 @@ export function Newsletter() {
             <div className="lg:col-span-5 lg:col-start-8">
               {state === 'done' ? (
                 <div className="flex items-start gap-4 border border-white/25 bg-white/5 p-6" role="status">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center bg-olive text-deep">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center bg-accent text-brand-deep">
                     <Check size={18} strokeWidth={2.5} />
                   </span>
                   <div>
@@ -61,11 +62,11 @@ export function Newsletter() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@organisation.gr"
-                      className="min-h-14 flex-1 rounded-[2px] border border-white/30 bg-white/10 px-5 text-[16px] text-white placeholder:text-white/45 focus:border-olive focus:bg-white/15 focus:outline-none"
+                      className="min-h-14 flex-1 rounded-[2px] border border-white/30 bg-white/10 px-5 text-[16px] text-white placeholder:text-white/45 focus:border-accent focus:bg-white/15 focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="min-h-14 rounded-[2px] bg-olive px-7 text-[15px] font-semibold text-deep transition-colors hover:bg-white"
+                      className="min-h-14 rounded-[2px] bg-accent px-7 text-[15px] font-semibold text-brand-deep transition-colors hover:bg-white"
                     >
                       {t('subscribe')}
                     </button>
@@ -76,12 +77,12 @@ export function Newsletter() {
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-olive"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
                     />
                     I agree to receive the newsletter and accept the privacy policy.
                   </label>
                   {state === 'error' && (
-                    <p className="mt-3 text-[14px] font-medium text-olive" role="alert">
+                    <p className="mt-3 text-[14px] font-medium text-accent" role="alert">
                       Please enter a valid email address and accept the privacy policy.
                     </p>
                   )}
@@ -105,7 +106,7 @@ const socials = [
 export function Footer() {
   const { t } = useLang()
   return (
-    <footer id="contact" className="bg-deep text-white">
+    <footer className="bg-brand-deep text-white">
       <div className="container-x pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -114,13 +115,17 @@ export function Footer() {
               An independent professional community bringing together the people and organisations
               advancing sustainability in Greece.
             </p>
+            <div className="mt-8 inline-flex items-center gap-4 bg-white px-4 py-3">
+              <EaspLogo className="h-7 w-auto shrink-0" />
+              <span className="text-[12.5px] leading-tight font-medium text-ink">Member of EASP</span>
+            </div>
             <ul className="mt-8 flex gap-2">
               {socials.map(({ label, Icon }) => (
                 <li key={label}>
                   <a
                     href="#contact"
                     aria-label={label}
-                    className="grid h-11 w-11 place-items-center border border-white/20 text-white/80 transition-colors hover:border-olive hover:bg-olive hover:text-deep"
+                    className="grid h-11 w-11 place-items-center border border-white/20 text-white/80 transition-colors hover:border-accent hover:bg-accent hover:text-brand-deep"
                   >
                     <Icon size={18} />
                   </a>
@@ -132,7 +137,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5">
             {footerColumns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-[14px] font-semibold text-olive">{col.title}</h3>
+                <h3 className="text-[14px] font-semibold text-accent">{col.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.label}>
@@ -147,18 +152,18 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[14px] font-semibold text-olive">{t('contact')}</h3>
+            <h3 className="text-[14px] font-semibold text-accent">{t('contact')}</h3>
             <ul className="mt-5 space-y-4 text-[15px] text-white/75">
               <li className="flex gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-olive" />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-accent" />
                 <span>Office address to be confirmed<br />Athens, Greece</span>
               </li>
               <li className="flex gap-3">
-                <Mail size={18} className="mt-0.5 shrink-0 text-olive" />
+                <Mail size={18} className="mt-0.5 shrink-0 text-accent" />
                 <span>info@hasp.example</span>
               </li>
               <li className="flex gap-3">
-                <Phone size={18} className="mt-0.5 shrink-0 text-olive" />
+                <Phone size={18} className="mt-0.5 shrink-0 text-accent" />
                 <span className="whitespace-nowrap">+30 210 000 0000</span>
               </li>
             </ul>
@@ -172,9 +177,9 @@ export function Footer() {
             <a href="#contact" className="hover:text-white">Cookie policy</a>
             <a href="#contact" className="hover:text-white">Accessibility</a>
             <LangSwitch tone="light" />
-            <a href="#top" className="grid h-10 w-10 place-items-center border border-white/20 text-white/80 hover:border-white hover:text-white" aria-label="Back to top">
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="grid h-10 w-10 place-items-center border border-white/20 text-white/80 hover:border-white hover:text-white" aria-label="Back to top">
               <ArrowUp size={17} />
-            </a>
+            </button>
           </div>
         </div>
       </div>

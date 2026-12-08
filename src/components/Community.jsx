@@ -7,7 +7,7 @@ function CommunityCard({ group, feature }) {
   return (
     <a
       href="#membership"
-      className={`img-zoom group relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden bg-deep p-6 text-white sm:p-8 ${
+      className={`img-zoom group relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden bg-brand-deep p-6 text-white sm:p-8 ${
         feature ? 'sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[740px]' : 'lg:col-span-3 lg:min-h-[360px] lg:p-7'
       }`}
     >
@@ -17,8 +17,8 @@ function CommunityCard({ group, feature }) {
         loading="lazy"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(16,56,45,0)_35%,rgba(16,56,45,0.88)_100%)] transition-opacity duration-500" />
-      <div className="absolute inset-0 -z-10 bg-deep/0 transition-colors duration-500 group-hover:bg-deep/25" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-35% to-brand-deep/90 transition-opacity duration-500" />
+      <div className="absolute inset-0 -z-10 bg-brand-deep/0 transition-colors duration-500 group-hover:bg-brand-deep/25" />
       <div className="flex items-end justify-between gap-4">
         <div>
           <h3 className={`font-semibold ${feature ? 'text-[30px] lg:text-[40px]' : 'text-[22px]'}`}>
@@ -32,7 +32,7 @@ function CommunityCard({ group, feature }) {
             {group.text}
           </p>
         </div>
-        <span className="grid h-10 w-10 shrink-0 place-items-center border border-white/40 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-deep">
+        <span className="grid h-10 w-10 shrink-0 place-items-center border border-white/40 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-brand-deep">
           <ArrowUpRight size={18} />
         </span>
       </div>
@@ -40,17 +40,19 @@ function CommunityCard({ group, feature }) {
   )
 }
 
-export default function Community() {
+export default function Community({ head = true }) {
   const { t } = useLang()
   return (
-    <section id="community" className="bg-white py-24 lg:py-36">
+    <section className={`bg-white ${head ? 'py-24 lg:py-36' : 'pt-16 pb-24 lg:pt-24 lg:pb-32'}`}>
       <div className="container-x">
+        {head && (
         <SectionHead label={t('communityLabel')} title={t('communityTitle')}>
           HASP brings together the full spectrum of people working on sustainability, from specialists
           and senior leaders to researchers and the organisations that employ them.
         </SectionHead>
+        )}
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-5">
+        <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5 ${head ? 'mt-14 lg:mt-20' : ''}`}>
           {communityGroups.map((g) => (
             <CommunityCard key={g.title} group={g} feature={g.span === 'feature'} />
           ))}

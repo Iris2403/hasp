@@ -5,7 +5,7 @@ import { useLang } from '../i18n'
 import { LogoMark } from './ui'
 
 const field =
-  'mt-2 min-h-12 w-full rounded-[2px] border border-ink/20 bg-white px-4 text-[16px] text-ink focus:border-forest focus:outline-none'
+  'mt-2 min-h-12 w-full rounded-[2px] border border-ink/20 bg-white px-4 text-[16px] text-ink focus:border-brand focus:outline-none'
 
 /** Membership expression-of-interest form. Front-end only: nothing is submitted. */
 export default function JoinDialog({ open, pathway, onClose }) {
@@ -39,7 +39,7 @@ export default function JoinDialog({ open, pathway, onClose }) {
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[min(640px,calc(100vw-24px))] max-w-none bg-transparent p-0 backdrop:bg-deep/70 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(640px,calc(100vw-24px))] max-w-none bg-transparent p-0 backdrop:bg-brand-deep/70 backdrop:backdrop-blur-sm"
       aria-labelledby="join-title"
     >
       <div className="relative max-h-[calc(100svh-24px)] overflow-y-auto bg-paper p-7 sm:p-12">
@@ -55,7 +55,7 @@ export default function JoinDialog({ open, pathway, onClose }) {
         <LogoMark className="h-10 w-10" />
         {done ? (
           <div className="mt-8" role="status">
-            <span className="grid h-10 w-10 place-items-center bg-forest text-white">
+            <span className="grid h-10 w-10 place-items-center bg-brand text-white">
               <Check size={20} strokeWidth={2.5} />
             </span>
             <h2 id="join-title" className="mt-6 text-[32px] leading-[1.1] font-semibold">
@@ -68,7 +68,7 @@ export default function JoinDialog({ open, pathway, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-8 min-h-12 rounded-[2px] bg-forest px-6 text-[15px] font-semibold text-white hover:bg-deep"
+              className="mt-8 min-h-12 rounded-[2px] bg-brand px-6 text-[15px] font-semibold text-white hover:bg-brand-deep"
             >
               Back to the website
             </button>
@@ -110,14 +110,14 @@ export default function JoinDialog({ open, pathway, onClose }) {
             </div>
 
             {error && (
-              <p className="mt-4 text-[14px] font-medium text-forest" role="alert">
+              <p className="mt-4 text-[14px] font-medium text-brand" role="alert">
                 {error}
               </p>
             )}
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[13px] text-stone">Prototype form. Nothing is submitted.</p>
-              <button type="submit" className="min-h-12 rounded-[2px] bg-forest px-7 text-[15px] font-semibold text-white hover:bg-deep">
+              <button type="submit" className="min-h-12 rounded-[2px] bg-brand px-7 text-[15px] font-semibold text-white hover:bg-brand-deep">
                 Send expression of interest
               </button>
             </div>

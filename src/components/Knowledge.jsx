@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { articles, img, topics } from '../data/content'
 import { useLang } from '../i18n'
-import { Label, TextLink } from './ui'
+import { SectionHead, TextLink } from './ui'
 
 function Tag({ children }) {
-  return <span className="text-[13px] font-semibold text-forest">{children}</span>
+  return <span className="text-[13px] font-semibold text-brand">{children}</span>
 }
 
 function FeatureArticle({ a }) {
@@ -20,11 +20,11 @@ function FeatureArticle({ a }) {
           <span className="h-3 w-px bg-ink/20" />
           <span className="text-[13px] text-stone">{a.kind}</span>
         </div>
-        <h3 className="mt-4 text-[30px] leading-[1.1] font-semibold transition-colors group-hover:text-forest lg:text-[36px]">
+        <h3 className="mt-4 text-[30px] leading-[1.1] font-semibold transition-colors group-hover:text-brand lg:text-[36px]">
           {a.title}
         </h3>
         <p className="mt-4 text-[17px] leading-relaxed text-stone">{a.text}</p>
-        <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-forest">
+        <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-brand">
           Read the article
           <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
         </span>
@@ -43,10 +43,34 @@ function ArticleCard({ a }) {
         <Tag>{a.topic}</Tag>
         <span className="text-[13px] whitespace-nowrap text-stone">{a.read}</span>
       </div>
-      <h3 className="mt-2.5 text-[20px] leading-[1.25] font-semibold tracking-tight transition-colors group-hover:text-forest">
+      <h3 className="mt-2.5 text-[20px] leading-[1.25] font-semibold tracking-tight transition-colors group-hover:text-brand">
         {a.title}
       </h3>
     </a>
+  )
+}
+
+export function KnowledgeTeaser() {
+  const { t } = useLang()
+  return (
+    <section className="bg-white py-24 lg:py-32">
+      <div className="container-x">
+        <SectionHead
+          label={t('knowledgeLabel')}
+          title={t('knowledgeTitle')}
+          aside={
+            <div className="lg:text-right">
+              <TextLink href="#knowledge">Browse the Knowledge Hub</TextLink>
+            </div>
+          }
+        />
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {articles.slice(0, 3).map((a) => (
+            <ArticleCard key={a.title} a={a} />
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -58,14 +82,13 @@ export default function Knowledge() {
   const rest = articles.filter((a) => a !== featured).slice(0, all ? 6 : 3)
 
   return (
-    <section id="knowledge" className="bg-white py-24 lg:py-36">
+    <section className="bg-white pt-12 pb-24 lg:pt-20 lg:pb-32">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-28">
-              <Label>{t('knowledgeLabel')}</Label>
-              <h2 className="text-[34px] leading-[1.06] font-semibold sm:text-[40px]">{t('knowledgeTitle')}</h2>
-              <nav aria-label="Topics" className="mt-8 lg:mt-12">
+              <p className="mb-4 text-[14px] font-semibold text-stone">Topics</p>
+              <nav aria-label="Topics">
                 <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:block lg:overflow-visible lg:border-t lg:border-ink/10 lg:px-0">
                   {topics.map((tp) => (
                     <li key={tp} className="shrink-0 lg:border-b lg:border-ink/10">
@@ -75,7 +98,7 @@ export default function Knowledge() {
                         aria-pressed={topic === tp}
                         className={`group flex min-h-11 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-medium whitespace-nowrap transition-colors lg:min-h-12 lg:px-0 lg:whitespace-normal ${
                           topic === tp
-                            ? 'bg-forest text-white lg:bg-transparent lg:text-forest'
+                            ? 'bg-brand text-white lg:bg-transparent lg:text-brand'
                             : 'bg-paper text-ink/75 hover:text-ink lg:bg-transparent'
                         }`}
                       >
@@ -105,9 +128,6 @@ export default function Knowledge() {
               {rest.map((a) => (
                 <ArticleCard key={a.title} a={a} />
               ))}
-            </div>
-            <div className="mt-14">
-              <TextLink href="#knowledge">Browse all resources</TextLink>
             </div>
           </div>
         </div>

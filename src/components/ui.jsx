@@ -2,8 +2,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 /** Typographic mark: an open circle with a horizon crossbar, reading as a "G" and a rising sun. */
 export function LogoMark({ className = 'h-10 w-10', tone = 'dark' }) {
-  const fg = tone === 'light' ? '#ffffff' : '#164c3a'
-  const accent = '#a4b58b'
+  const fg = tone === 'light' ? '#ffffff' : 'var(--color-brand)'
+  const accent = 'var(--color-accent)'
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
       <path
@@ -22,12 +22,12 @@ export function LogoMark({ className = 'h-10 w-10', tone = 'dark' }) {
 export function Logo({ tone = 'dark', name, compact = false }) {
   const light = tone === 'light'
   return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="HASP home">
+    <a href="#home" className="group flex items-center gap-3" aria-label="HASP home">
       <LogoMark tone={tone} className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
         <span
           className={`font-display text-[19px] font-extrabold tracking-[-0.02em] ${
-            light ? 'text-white' : 'text-deep'
+            light ? 'text-white' : 'text-brand-deep'
           }`}
         >
           HASP
@@ -47,11 +47,11 @@ export function Logo({ tone = 'dark', name, compact = false }) {
 }
 
 const variants = {
-  primary: 'bg-forest text-white hover:bg-deep',
-  light: 'bg-white text-deep hover:bg-sage',
-  olive: 'bg-olive text-deep hover:bg-[#b5c49e]',
-  outline: 'border border-ink/20 text-ink hover:border-forest hover:text-forest',
-  outlineLight: 'border border-white/45 text-white hover:bg-white hover:text-deep',
+  primary: 'bg-brand text-white hover:bg-brand-deep',
+  light: 'bg-white text-brand-deep hover:bg-sage',
+  olive: 'bg-accent text-brand-deep hover:bg-white',
+  outline: 'border border-ink/20 text-ink hover:border-brand hover:text-brand',
+  outlineLight: 'border border-white/45 text-white hover:bg-white hover:text-brand-deep',
 }
 
 export function Button({ as = 'a', variant = 'primary', className = '', children, arrow = true, ...props }) {
@@ -74,7 +74,7 @@ export function Button({ as = 'a', variant = 'primary', className = '', children
 }
 
 export function TextLink({ href = '#', children, tone = 'dark', className = '' }) {
-  const color = tone === 'light' ? 'text-white' : 'text-forest'
+  const color = tone === 'light' ? 'text-white' : 'text-brand'
   return (
     <a
       href={href}
@@ -95,10 +95,10 @@ export function Label({ children, tone = 'dark' }) {
   return (
     <p
       className={`mb-5 flex items-center gap-3 text-[14px] font-semibold ${
-        tone === 'light' ? 'text-olive' : 'text-forest'
+        tone === 'light' ? 'text-accent' : 'text-brand'
       }`}
     >
-      <span className={`h-px w-8 ${tone === 'light' ? 'bg-olive' : 'bg-forest'}`} />
+      <span className={`h-px w-8 ${tone === 'light' ? 'bg-accent' : 'bg-brand'}`} />
       {children}
     </p>
   )

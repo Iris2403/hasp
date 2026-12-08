@@ -2,10 +2,10 @@ import { img, pillars } from '../data/content'
 import { useLang } from '../i18n'
 import { Label, Photo, TextLink } from './ui'
 
-export function Intro() {
+export function Intro({ teaser = false }) {
   const { t } = useLang()
   return (
-    <section id="about" className="bg-paper py-24 lg:py-36">
+    <section className="bg-paper py-24 lg:py-36">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -26,11 +26,12 @@ export function Intro() {
               field a stronger, more confident voice.
             </p>
             <div>
-              <TextLink href="#mission">Our mission and approach</TextLink>
+              <TextLink href={teaser ? '#about' : '#partners'}>{teaser ? 'More about HASP' : 'Our European network'}</TextLink>
             </div>
           </div>
         </div>
 
+        {!teaser && (
         <div className="mt-16 grid gap-5 lg:mt-24 lg:grid-cols-12 lg:gap-6">
           <figure className="lg:col-span-8">
             <Photo
@@ -47,15 +48,16 @@ export function Intro() {
                 className="img-zoom aspect-[4/3] sm:aspect-auto sm:h-full lg:h-[330px]"
               />
             </figure>
-            <blockquote className="flex flex-col justify-between bg-forest p-8 text-white">
+            <blockquote className="flex flex-col justify-between bg-brand p-8 text-white">
               <p className="font-display text-[22px] leading-[1.3] font-medium tracking-tight">
                 A modern Greek institution for a profession that is shaping how we live, work and
                 build.
               </p>
-              <span className="mt-6 text-[13px] text-olive">Founding vision</span>
+              <span className="mt-6 text-[13px] text-accent">Founding vision</span>
             </blockquote>
           </div>
         </div>
+        )}
       </div>
     </section>
   )
@@ -64,7 +66,7 @@ export function Intro() {
 export function Mission() {
   const { t } = useLang()
   return (
-    <section id="mission" className="relative overflow-hidden bg-deep py-24 text-white lg:py-32">
+    <section className="relative overflow-hidden bg-brand-deep py-24 text-white lg:py-32">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -83,11 +85,11 @@ export function Mission() {
           {pillars.map((p, i) => (
             <article
               key={p.key}
-              className={`group relative flex min-h-[220px] flex-col justify-between gap-10 sm:min-h-[300px] border-b border-white/15 px-0 py-10 transition-colors duration-500 hover:bg-forest sm:px-8 lg:min-h-[360px] lg:border-b-0 ${
+              className={`group relative flex min-h-[220px] flex-col justify-between gap-10 sm:min-h-[300px] border-b border-white/15 px-0 py-10 transition-colors duration-500 hover:bg-brand sm:px-8 lg:min-h-[360px] lg:border-b-0 ${
                 i > 0 ? 'lg:border-l' : ''
               } ${i % 2 === 1 ? 'sm:border-l' : ''} ${i === 0 ? 'sm:pl-0 lg:pl-0 lg:hover:pl-8' : ''} transition-[padding,background-color]`}
             >
-              <span className="font-display text-[15px] font-semibold text-olive">
+              <span className="font-display text-[15px] font-semibold text-accent">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>

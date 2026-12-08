@@ -2,22 +2,24 @@ import { ArrowRight } from 'lucide-react'
 import { img, news, partnerGroups } from '../data/content'
 import { useLang } from '../i18n'
 import { PrototypeNote, SectionHead, TextLink } from './ui'
+import { EaspFeature } from './Brand'
 
 function Meta({ tag, date, tone = 'dark' }) {
   return (
     <div className="flex flex-wrap items-center gap-3 text-[13px]">
-      <span className={`px-2.5 py-1 font-semibold ${tone === 'dark' ? 'bg-sage text-deep' : 'bg-white text-deep'}`}>{tag}</span>
+      <span className={`px-2.5 py-1 font-semibold ${tone === 'dark' ? 'bg-sage text-brand-deep' : 'bg-white text-brand-deep'}`}>{tag}</span>
       <time className="text-stone">{date}</time>
     </div>
   )
 }
 
-export function News() {
+export function News({ teaser = false }) {
   const { t } = useLang()
   const f = news.featured
   return (
-    <section id="news" className="bg-paper py-24 lg:py-36">
+    <section className={`bg-paper ${teaser ? 'py-24 lg:py-32' : 'pt-12 pb-24 lg:pt-20 lg:pb-32'}`}>
       <div className="container-x">
+        {teaser && (
         <SectionHead
           label={t('newsLabel')}
           title={t('newsTitle')}
@@ -27,19 +29,20 @@ export function News() {
             </div>
           }
         />
+        )}
 
-        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+        <div className={`grid gap-12 lg:grid-cols-12 lg:gap-12 ${teaser ? 'mt-14 lg:mt-20' : ''}`}>
           <a href="#news" className="img-zoom group lg:col-span-7">
             <div className="overflow-hidden">
               <img src={img(f.image)} alt="The Parthenon in Athens at golden hour" loading="lazy" className="aspect-[16/10] w-full object-cover" />
             </div>
             <div className="mt-8">
               <Meta tag={f.tag} date={f.date} />
-              <h3 className="mt-5 text-[30px] leading-[1.1] font-semibold transition-colors group-hover:text-forest lg:text-[40px]">
+              <h3 className="mt-5 text-[30px] leading-[1.1] font-semibold transition-colors group-hover:text-brand lg:text-[40px]">
                 {f.title}
               </h3>
               <p className="mt-4 max-w-[620px] text-[17px] leading-relaxed text-stone">{f.text}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-forest">
+              <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-brand">
                 {t('readMore')}
                 <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
@@ -57,10 +60,10 @@ export function News() {
               >
                 <div className="flex flex-col">
                   <Meta tag={n.tag} date={n.date} />
-                  <h3 className="mt-4 text-[19px] leading-[1.25] font-semibold tracking-tight transition-colors group-hover:text-forest sm:text-[21px]">
+                  <h3 className="mt-4 text-[19px] leading-[1.25] font-semibold tracking-tight transition-colors group-hover:text-brand sm:text-[21px]">
                     {n.title}
                   </h3>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-forest">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-brand">
                     {t('readMore')}
                     <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
@@ -72,6 +75,22 @@ export function News() {
             ))}
           </div>
         </div>
+        {!teaser && (
+          <div className="mt-20">
+            <h2 className="border-b border-ink/10 pb-4 text-[24px] font-semibold">More news</h2>
+            <ul>
+              {news.archive.map((n) => (
+                <li key={n.title} className="border-b border-ink/10">
+                  <a href="#news" className="group grid gap-3 py-6 sm:grid-cols-[200px_minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+                    <Meta tag={n.tag} date={n.date} />
+                    <span className="text-[19px] font-semibold tracking-tight transition-colors group-hover:text-brand">{n.title}</span>
+                    <ArrowRight size={18} className="hidden text-brand transition-transform group-hover:translate-x-1 sm:block" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -87,7 +106,7 @@ function LogoPlaceholder({ seed }) {
   ]
   return (
     <div className="group flex h-24 items-center justify-center gap-3 bg-white px-6 transition-colors duration-300 hover:bg-paper">
-      <svg viewBox="0 0 28 28" className="h-7 w-7 fill-ink/25 transition-colors group-hover:fill-forest/60" aria-hidden="true">
+      <svg viewBox="0 0 28 28" className="h-7 w-7 fill-ink/25 transition-colors group-hover:fill-brand/60" aria-hidden="true">
         {shapes[seed % shapes.length]}
       </svg>
       <span className="flex flex-col gap-1.5">
@@ -99,10 +118,14 @@ function LogoPlaceholder({ seed }) {
 }
 
 export function Partners() {
+  // Rendered as its own page, under a PageHeader.
   const { t } = useLang()
   return (
-    <section id="partners" className="bg-white py-24 lg:py-32">
+    <section className="bg-white pt-12 pb-24 lg:pt-20 lg:pb-32">
       <div className="container-x">
+        <EaspFeature />
+
+        <div className="mt-24 lg:mt-32" />
         <SectionHead label={t('partnersLabel')} title={t('partnersTitle')}>
           We seek collaboration with universities, businesses, public bodies and civil society
           organisations that share our commitment to a sustainable Greece.
@@ -125,7 +148,7 @@ export function Partners() {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <PrototypeNote>Placeholder logos. No existing partnerships are implied.</PrototypeNote>
+          <PrototypeNote>Placeholder logos for future collaborations. No other partnerships are implied.</PrototypeNote>
           <TextLink href="#contact">Become a partner</TextLink>
         </div>
       </div>

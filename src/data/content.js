@@ -10,6 +10,7 @@ export const navItems = [
   { id: 'activities', key: 'activities' },
   { id: 'knowledge', key: 'knowledge' },
   { id: 'news', key: 'news' },
+  { id: 'partners', key: 'partners' },
   { id: 'contact', key: 'contact' },
 ]
 
@@ -185,8 +186,8 @@ export const articles = [
   },
   {
     topic: 'Climate Action',
-    title: 'Offshore wind and the Mediterranean opportunity',
-    text: 'What a new energy frontier could mean for supply chains and skills.',
+    title: 'Climate adaptation for Mediterranean landscapes',
+    text: 'How heat, drought and water stress are reshaping risk for Greek organisations.',
     read: '5 min read',
     kind: 'Analysis',
     image: 'k-climate',
@@ -245,6 +246,12 @@ export const news = {
       image: 'n-hands',
     },
   ],
+  archive: [
+    { tag: 'Events', date: '15 October 2026', title: 'Save the date: the first HASP members’ assembly' },
+    { tag: 'Insights', date: '2 October 2026', title: 'What Greek SMEs need from sustainability reporting guidance' },
+    { tag: 'Europe', date: '18 September 2026', title: 'Notes from the European network of sustainability professionals' },
+    { tag: 'Policy', date: '4 September 2026', title: 'Understanding the latest changes to EU sustainability disclosure rules' },
+  ],
 }
 
 export const partnerGroups = [
@@ -258,7 +265,7 @@ export const footerColumns = [
     title: 'Association',
     links: [
       { label: 'About us', href: '#about' },
-      { label: 'Our mission', href: '#mission' },
+      { label: 'EASP membership', href: '#partners' },
       { label: 'Our community', href: '#community' },
       { label: 'Partners', href: '#partners' },
     ],
@@ -268,7 +275,7 @@ export const footerColumns = [
     links: [
       { label: 'Membership', href: '#membership' },
       { label: 'Activities & events', href: '#activities' },
-      { label: 'Newsletter', href: '#newsletter' },
+      { label: 'Members’ area', href: '#members' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -280,4 +287,13 @@ export const footerColumns = [
       { label: 'Publications', href: '#knowledge' },
     ],
   },
+]
+
+export const membersFeatures = [
+  { title: 'Member profile', text: 'Manage your details, interests and membership status in one place.' },
+  { title: 'Online payments', text: 'Pay or renew your membership fee securely by card through the website.' },
+  { title: 'Member directory', text: 'Find and connect with other members by expertise, sector and region.' },
+  { title: 'Members-only resources', text: 'Presentations, recordings, templates and working group documents.' },
+  { title: 'Event registration', text: 'Book places at events, with member rates applied automatically.' },
+  { title: 'Invoices & receipts', text: 'Download receipts for membership fees and event bookings.' },
 ]
