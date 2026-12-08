@@ -56,6 +56,7 @@ export default function Header({ route, onJoin }) {
   }, [open])
 
   const solid = scrolled || open
+  const light = route === 'home' && !solid
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -84,7 +85,7 @@ export default function Header({ route, onJoin }) {
         }`}
       >
         <div className="container-x flex items-center justify-between gap-6 xl:max-w-[1440px]">
-          <Logo name={t('orgName')} />
+          <Logo tone={light ? 'light' : 'dark'} name={t('orgName')} />
 
           <nav className="hidden xl:block" aria-label="Main">
             <ul className="flex items-center gap-5 2xl:gap-7">
@@ -93,9 +94,9 @@ export default function Header({ route, onJoin }) {
                   <a
                     href={`#${item.id}`}
                     aria-current={route === item.id ? 'page' : undefined}
-                    className={`relative py-2 text-[14px] font-medium whitespace-nowrap text-ink/80 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-brand after:transition-transform after:duration-300 hover:text-brand hover:after:scale-x-100 ${
-                      route === item.id ? '!text-brand after:scale-x-100' : 'after:scale-x-0'
-                    }`}
+                    className={`relative py-2 text-[14px] font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                      light ? 'text-white/85 after:bg-white hover:text-white' : 'text-ink/80 after:bg-brand hover:text-brand'
+                    } ${route === item.id ? '!text-brand after:scale-x-100' : 'after:scale-x-0'}`}
                   >
                     {t(item.key)}
                   </a>
@@ -108,14 +109,16 @@ export default function Header({ route, onJoin }) {
             <button
               type="button"
               onClick={() => onJoin()}
-              className="hidden min-h-11 items-center gap-2 rounded-[2px] bg-brand px-5 text-[14.5px] font-semibold whitespace-nowrap text-white transition-colors duration-300 hover:bg-brand-deep md:inline-flex"
+              className={`hidden min-h-11 items-center gap-2 rounded-[2px] px-5 text-[14.5px] font-semibold whitespace-nowrap transition-colors duration-300 md:inline-flex ${
+                light ? 'bg-white text-brand-deep hover:bg-sage' : 'bg-brand text-white hover:bg-brand-deep'
+              }`}
             >
               {t('join')}
             </button>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
-              className="grid h-11 w-11 place-items-center text-ink xl:hidden"
+              className={`grid h-11 w-11 place-items-center xl:hidden ${light ? 'text-white' : 'text-ink'}`}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               aria-controls="mobile-menu"

@@ -116,7 +116,7 @@ export function Footer() {
               advancing sustainability in Greece.
             </p>
             <div className="mt-8 inline-flex items-center gap-4 bg-white px-4 py-3">
-              <EaspLogo className="h-7 w-auto shrink-0" />
+              <EaspLogo className="h-7" />
               <span className="text-[12.5px] leading-tight font-medium text-ink">Member of EASP</span>
             </div>
             <ul className="mt-8 flex gap-2">

@@ -21,7 +21,7 @@ function Page({ route, onJoin }) {
     case 'about':
       return (
         <>
-          <PageHeader label={t('about')} title={t('aboutTitle')} seed={0.6}>
+          <PageHeader image="intro" label={t('about')} title={t('aboutTitle')}>
             An independent professional community for those who make sustainability work in practice.
           </PageHeader>
           <Intro />
@@ -36,7 +36,7 @@ function Page({ route, onJoin }) {
     case 'community':
       return (
         <>
-          <PageHeader label={t('community')} title={t('communityTitle')} seed={1.4}>
+          <PageHeader image="c-professionals" label={t('community')} title={t('communityTitle')}>
             HASP brings together specialists, senior leaders, researchers and the organisations that employ
             them.
           </PageHeader>
@@ -46,7 +46,7 @@ function Page({ route, onJoin }) {
     case 'membership':
       return (
         <>
-          <PageHeader label={t('membership')} title={t('membershipLabel')} seed={2.1}>
+          <PageHeader image="membership" label={t('membership')} title={t('membershipLabel')}>
             Join a growing network of sustainability professionals across Greece.
           </PageHeader>
           <Membership onJoin={onJoin} />
@@ -56,7 +56,7 @@ function Page({ route, onJoin }) {
     case 'activities':
       return (
         <>
-          <PageHeader label={t('activities')} title={t('activitiesTitle')} seed={2.8}>
+          <PageHeader image="e-conference" label={t('activities')} title={t('activitiesTitle')}>
             Conferences, workshops, webinars, networking evenings and forums throughout the year.
           </PageHeader>
           <Events />
@@ -65,7 +65,7 @@ function Page({ route, onJoin }) {
     case 'knowledge':
       return (
         <>
-          <PageHeader label={t('knowledge')} title={t('knowledgeTitle')} seed={3.5}>
+          <PageHeader image="k-reporting" label={t('knowledge')} title={t('knowledgeTitle')}>
             Articles, guides and briefings on ESG, reporting, climate and the green transition.
           </PageHeader>
           <Knowledge />
@@ -74,14 +74,14 @@ function Page({ route, onJoin }) {
     case 'news':
       return (
         <>
-          <PageHeader label={t('news')} title={t('newsTitle')} seed={4.2} />
+          <PageHeader label={t('news')} title={t('newsTitle')} />
           <News />
         </>
       )
     case 'partners':
       return (
         <>
-          <PageHeader label={t('partners')} title={t('partnersLabel')} seed={4.9}>
+          <PageHeader image="c-organisations" label={t('partners')} title={t('partnersLabel')}>
             Our European network and the organisations we work with.
           </PageHeader>
           <Partners />
@@ -90,7 +90,7 @@ function Page({ route, onJoin }) {
     case 'contact':
       return (
         <>
-          <PageHeader label={t('contact')} title={t('contactTitle')} seed={5.6}>
+          <PageHeader image="intro-acropolis" label={t('contact')} title={t('contactTitle')}>
             Questions about membership, events or collaboration? We would be glad to hear from you.
           </PageHeader>
           <Contact />
@@ -99,7 +99,7 @@ function Page({ route, onJoin }) {
     case 'members':
       return (
         <>
-          <PageHeader label={t('members')} title={t('members')} seed={6.3}>
+          <PageHeader image="k-esg" label={t('members')} title={t('members')}>
             A private space for members, with online payments. Planned for a later phase of the website.
           </PageHeader>
           <MembersArea onJoin={onJoin} />

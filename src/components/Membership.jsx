@@ -2,7 +2,6 @@ import { Check, ArrowRight, CreditCard, LockKeyhole } from 'lucide-react'
 import { benefits, img, membersFeatures, pathways } from '../data/content'
 import { useLang } from '../i18n'
 import { Button, Label, Photo, PrototypeNote, TextLink } from './ui'
-import { WaveLines } from './Brand'
 
 export default function Membership({ onJoin }) {
   const { t } = useLang()
@@ -91,8 +90,7 @@ export default function Membership({ onJoin }) {
 export function MembershipTeaser({ onJoin }) {
   const { t } = useLang()
   return (
-    <section className="relative isolate overflow-hidden bg-sage py-24 text-brand-deep lg:py-32">
-      <WaveLines className="-z-10" seed={2.5} opacity={0.45} />
+    <section className="bg-sage py-24 text-brand-deep lg:py-32">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
