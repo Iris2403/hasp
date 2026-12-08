@@ -224,7 +224,7 @@ export const news = {
     date: '2 December 2026',
     title: 'A new professional home for sustainability in Greece',
     text: 'Why a community of practitioners matters now, and how the association plans to bring together expertise from business, academia and public institutions.',
-    image: 'n-featured',
+    image: 'n-harbour',
   },
   items: [
     {

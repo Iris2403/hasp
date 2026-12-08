@@ -8,7 +8,7 @@ export default function Hero({ onJoin }) {
   return (
     <section className="relative isolate flex min-h-[680px] flex-col overflow-hidden bg-brand-deep text-white lg:min-h-[min(100svh,940px)]">
       <img
-        src={img('hero')}
+        src={img('hero-acropolis')}
         alt="The Acropolis of Athens at golden hour above green pine-covered slopes"
         className="hero-settle absolute inset-y-0 left-0 -z-10 h-full w-full max-w-none object-cover object-[65%_60%] lg:w-[128%] lg:object-[50%_55%]"
         fetchpriority="high"
