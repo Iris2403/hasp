@@ -7,7 +7,7 @@ import { EaspFeature } from './Brand'
 function Meta({ tag, date, tone = 'dark' }) {
   return (
     <div className="flex flex-wrap items-center gap-3 text-[13px]">
-      <span className={`px-2.5 py-1 font-semibold ${tone === 'dark' ? 'bg-sage text-brand-deep' : 'bg-white text-brand-deep'}`}>{tag}</span>
+      <span className={`px-2.5 py-1 font-semibold ${tone === 'dark' ? 'bg-sky text-brand-deep' : 'bg-white text-brand-deep'}`}>{tag}</span>
       <time className="text-stone">{date}</time>
     </div>
   )

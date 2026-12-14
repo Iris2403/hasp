@@ -1,46 +1,45 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
-/** Typographic mark: an open circle with a horizon crossbar, reading as a "G" and a rising sun. */
-export function LogoMark({ className = 'h-10 w-10', tone = 'dark' }) {
-  const fg = tone === 'light' ? '#ffffff' : 'var(--color-brand)'
-  const accent = 'var(--color-accent)'
+const logoAsset = (name) => `${import.meta.env.BASE_URL}images/${name}.png`
+
+/** The HASP circles mark (yellow and steel blue, white letters). Source is 288x157. */
+export function LogoMark({ className = 'h-10' }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <path
-        d="M31.5 11.5A14 14 0 1 0 34 20"
-        fill="none"
-        stroke={fg}
-        strokeWidth="3.2"
-        strokeLinecap="square"
-      />
-      <path d="M20 20h14" stroke={accent} strokeWidth="3.2" />
-      <path d="M12 26.5h16" stroke={fg} strokeWidth="1.6" opacity=".55" />
-    </svg>
+    <img
+      src={logoAsset('hasp-mark')}
+      width="288"
+      height="157"
+      alt=""
+      className={`block w-auto max-w-none shrink-0 ${className}`}
+    />
   )
 }
 
-export function Logo({ tone = 'dark', name, compact = false }) {
+/** Full stacked logo with the name; the white version is for dark backgrounds. */
+export function LogoFull({ tone = 'dark', className = 'h-28' }) {
+  return (
+    <img
+      src={logoAsset(tone === 'light' ? 'hasp-logo-white' : 'hasp-logo')}
+      width="349"
+      height="251"
+      alt="HASP, Hellenic Association of Sustainability Professionals"
+      className={`block w-auto max-w-none shrink-0 ${className}`}
+    />
+  )
+}
+
+/** Header lockup: circles mark beside the full name. */
+export function Logo({ tone = 'dark', name }) {
   const light = tone === 'light'
   return (
-    <a href="#home" className="group flex items-center gap-3" aria-label="HASP home">
-      <LogoMark tone={tone} className="h-10 w-10 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[19px] font-extrabold tracking-[-0.02em] ${
-            light ? 'text-white' : 'text-brand-deep'
-          }`}
-        >
-          HASP
-        </span>
-        {!compact && (
-          <span
-            className={`mt-1 hidden max-w-[210px] text-[11.5px] leading-[1.25] font-medium sm:block ${
-              light ? 'text-white/75' : 'text-stone'
-            }`}
-          >
-            {name}
-          </span>
-        )}
+    <a href="#home" className="flex items-center gap-3.5" aria-label="HASP home">
+      <LogoMark className="h-10 sm:h-11" />
+      <span
+        className={`hidden max-w-[200px] font-display text-[13px] leading-[1.2] font-bold tracking-[-0.01em] sm:block ${
+          light ? 'text-white' : 'text-grey'
+        }`}
+      >
+        {name}
       </span>
     </a>
   )
@@ -48,7 +47,7 @@ export function Logo({ tone = 'dark', name, compact = false }) {
 
 const variants = {
   primary: 'bg-brand text-white hover:bg-brand-deep',
-  light: 'bg-white text-brand-deep hover:bg-sage',
+  light: 'bg-white text-brand-deep hover:bg-sky',
   olive: 'bg-accent text-brand-deep hover:bg-white',
   outline: 'border border-ink/20 text-ink hover:border-brand hover:text-brand',
   outlineLight: 'border border-white/45 text-white hover:bg-white hover:text-brand-deep',
@@ -98,7 +97,7 @@ export function Label({ children, tone = 'dark' }) {
         tone === 'light' ? 'text-accent' : 'text-brand'
       }`}
     >
-      <span className={`h-px w-8 ${tone === 'light' ? 'bg-accent' : 'bg-brand'}`} />
+      <span className="h-0.5 w-8 bg-lemon" />
       {children}
     </p>
   )

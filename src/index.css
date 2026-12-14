@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand: TEMPORARY placeholders until the HASP logo colours are confirmed.
-     Swap these three values for the logo's colours and the whole site follows. */
-  --color-brand: #1d4f73;
-  --color-brand-deep: #13324a;
-  --color-accent: #8fbbdc;
+  /* Brand colours, from the HASP logo. */
+  --color-steel: #6fa8c6; /* logo steel blue (decorative fills) */
+  --color-lemon: #ffc420; /* logo lemon yellow */
+  --color-grey: #58585a; /* logo cool grey */
 
-  /* Supporting pastels, after the Aegean Experts banner palette. */
-  --color-sage: #d3dacb;
-  --color-sage-ink: #7f9170;
-  --color-sand: #f5f3e1;
-  --color-blush: #f4e3e1;
-  --color-paper: #f7f7f2;
-  --color-ink: #242a27;
-    --color-mist: #e6e8e2;
-  --color-stone: #5c645f;
+  /* Working shades of the logo colours. */
+  --color-brand: #3a7398; /* steel blue, deep enough for white text and links */
+  --color-brand-deep: #24465c; /* dark steel for dark bands */
+  --color-accent: var(--color-lemon); /* highlights on dark bands */
+
+  /* Pastel tints for light bands. */
+  --color-sky: #e4eef4;
+  --color-butter: #fff4d3;
+
+  /* Cool neutrals. */
+  --color-paper: #f5f6f7;
+  --color-mist: #e7e9eb;
+  --color-ink: #2e2f31;
+  --color-stone: #58585a;
 
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;

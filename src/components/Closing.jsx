@@ -3,7 +3,7 @@ import { Check, Linkedin, Instagram, Youtube, Facebook, Mail, MapPin, Phone, Arr
 import { footerColumns, img } from '../data/content'
 import { useLang } from '../i18n'
 import { LangSwitch } from './Header'
-import { Logo } from './ui'
+import { LogoFull } from './ui'
 import { EaspLogo } from './Brand'
 
 export function Newsletter() {
@@ -110,7 +110,9 @@ export function Footer() {
       <div className="container-x pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo tone="light" name={t('orgName')} />
+            <a href="#home" aria-label="HASP home" className="inline-block">
+              <LogoFull tone="light" className="h-24 sm:h-28" />
+            </a>
             <p className="mt-6 max-w-[340px] text-[15px] leading-relaxed text-white/65">
               An independent professional community bringing together the people and organisations
               advancing sustainability in Greece.

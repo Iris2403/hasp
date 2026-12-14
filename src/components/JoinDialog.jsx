@@ -52,7 +52,7 @@ export default function JoinDialog({ open, pathway, onClose }) {
           <X size={22} />
         </button>
 
-        <LogoMark className="h-10 w-10" />
+        <LogoMark className="h-12" />
         {done ? (
           <div className="mt-8" role="status">
             <span className="grid h-10 w-10 place-items-center bg-brand text-white">

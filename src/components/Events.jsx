@@ -49,7 +49,7 @@ function FeaturedEvent({ e }) {
       </div>
       <div className="flex flex-col justify-between p-8 lg:col-span-5 lg:p-12">
         <div>
-          <span className="inline-block bg-sage px-3 py-1.5 text-[13px] font-semibold text-brand-deep">{e.type}</span>
+          <span className="inline-block bg-sky px-3 py-1.5 text-[13px] font-semibold text-brand-deep">{e.type}</span>
           <h3 className="mt-6 text-[30px] leading-[1.1] font-semibold lg:text-[38px]">{e.title}</h3>
           <p className="mt-4 text-[17px] leading-relaxed text-stone">{e.text}</p>
         </div>

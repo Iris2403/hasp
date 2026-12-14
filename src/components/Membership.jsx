@@ -1,7 +1,7 @@
 import { Check, ArrowRight, CreditCard, LockKeyhole } from 'lucide-react'
 import { benefits, img, membersFeatures, pathways } from '../data/content'
 import { useLang } from '../i18n'
-import { Button, Label, Photo, PrototypeNote, TextLink } from './ui'
+import { Button, Label, LogoMark, Photo, PrototypeNote, TextLink } from './ui'
 
 export default function Membership({ onJoin }) {
   const { t } = useLang()
@@ -90,7 +90,7 @@ export default function Membership({ onJoin }) {
 export function MembershipTeaser({ onJoin }) {
   const { t } = useLang()
   return (
-    <section className="bg-sage py-24 text-brand-deep lg:py-32">
+    <section className="bg-sky py-24 text-brand-deep lg:py-32">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -137,7 +137,7 @@ export function MembersAreaStrip() {
       <div className="container-x">
         <a
           href="#members"
-          className="group flex flex-col gap-6 bg-sand p-8 sm:flex-row sm:items-center sm:justify-between lg:p-12"
+          className="group flex flex-col gap-6 bg-butter p-8 sm:flex-row sm:items-center sm:justify-between lg:p-12"
         >
           <div className="flex items-start gap-5">
             <span className="grid h-12 w-12 shrink-0 place-items-center bg-brand text-white">
@@ -167,6 +167,7 @@ export function MembersArea({ onJoin }) {
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="border border-ink/10 bg-paper p-8 lg:p-10">
+            <LogoMark className="mb-6 h-10" />
             <div className="flex items-center gap-3">
               <LockKeyhole size={20} className="text-brand" />
               <h2 className="text-[24px] font-semibold">Member sign in</h2>
@@ -197,7 +198,7 @@ export function MembersArea({ onJoin }) {
           <h2 className="text-[32px] leading-[1.08] font-semibold sm:text-[42px]">What members will find here.</h2>
           <ul className="mt-10 grid gap-px bg-ink/10 p-px sm:grid-cols-2">
             {membersFeatures.map((f) => (
-              <li key={f.title} className={`p-7 ${f.title === 'Online payments' ? 'bg-sage' : 'bg-white'}`}>
+              <li key={f.title} className={`p-7 ${f.title === 'Online payments' ? 'bg-sky' : 'bg-white'}`}>
                 <h3 className="text-[18px] font-semibold tracking-tight">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-stone">{f.text}</p>
               </li>

@@ -25,7 +25,7 @@ export default function Contact() {
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           {sent ? (
-            <div className="flex items-start gap-4 bg-sage p-8" role="status">
+            <div className="flex items-start gap-4 bg-sky p-8" role="status">
               <span className="grid h-9 w-9 shrink-0 place-items-center bg-brand text-white">
                 <Check size={18} strokeWidth={2.5} />
               </span>

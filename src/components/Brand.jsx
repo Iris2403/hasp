@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useLang } from '../i18n'
+import { LogoFull } from './ui'
 
 const EASP_URL = 'https://www.europeanasp.eu'
 const asset = (name) => `${import.meta.env.BASE_URL}images/${name}`
@@ -78,8 +79,10 @@ export function EaspFeature() {
   const { t } = useLang()
   return (
     <div className="grid border border-ink/10 bg-white lg:grid-cols-12">
-      <div className="flex items-center justify-center bg-paper px-8 py-12 lg:col-span-5 lg:p-16">
-        <EaspLogo className="h-14 sm:h-16 lg:h-[72px]" />
+      <div className="flex flex-col items-center justify-center gap-8 bg-paper px-8 py-12 lg:col-span-5 lg:p-14">
+        <LogoFull className="h-28 sm:h-32" />
+        <span className="h-px w-16 bg-ink/15" aria-hidden="true" />
+        <EaspLogo className="h-11 sm:h-12 lg:h-14" />
       </div>
       <div className="flex flex-col justify-center p-8 lg:col-span-7 lg:p-14">
         <p className="text-[14px] font-semibold text-brand">European network</p>

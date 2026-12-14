@@ -110,7 +110,7 @@ export default function Header({ route, onJoin }) {
               type="button"
               onClick={() => onJoin()}
               className={`hidden min-h-11 items-center gap-2 rounded-[2px] px-5 text-[14.5px] font-semibold whitespace-nowrap transition-colors duration-300 md:inline-flex ${
-                light ? 'bg-white text-brand-deep hover:bg-sage' : 'bg-brand text-white hover:bg-brand-deep'
+                light ? 'bg-white text-brand-deep hover:bg-sky' : 'bg-brand text-white hover:bg-brand-deep'
               }`}
             >
               {t('join')}
